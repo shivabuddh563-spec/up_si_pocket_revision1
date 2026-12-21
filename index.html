@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UP SI & Constable Pocket Revision App</title>
+<style>
+:root{--navy:#0f172a;--navy2:#1e293b;--blue:#1d4ed8;--amber:#f59e0b;--amber2:#d97706;--green:#16a34a;--red:#dc2626;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--text);padding-bottom:40px}
+.header{background:linear-gradient(135deg,var(--navy),#1e3a8a);color:#fff;padding:14px;position:sticky;top:0;z-index:50;box-shadow:0 4px 12px rgba(15,23,42,.2)}
+.header-top{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.badge-icon{width:38px;height:38px;border-radius:10px;background:rgba(245,158,11,.18);border:1.5px solid var(--amber);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.brand h1{font-size:15.5px;line-height:1.25;font-weight:800}
+.brand p{font-size:11px;color:#cbd5e1;margin-top:2px}
+.demo-pill{background:var(--amber);color:var(--navy);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+.switcher-wrap{max-width:680px;margin:10px auto 0}
+.switcher{background:rgba(255,255,255,.12);padding:4px;border-radius:999px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.switch-btn{border:none;background:transparent;color:#e2e8f0;padding:8px 10px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+.switch-btn.active{background:var(--amber);color:var(--navy)}
+.tabs-bar{background:var(--navy2);border-top:1px solid rgba(255,255,255,.08)}
+.tabs{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab-btn{border:none;background:transparent;color:#cbd5e1;padding:10px 4px;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-bottom:3px solid transparent}
+.tab-btn span.ico{font-size:15px}
+.tab-btn.active{color:var(--amber);border-bottom-color:var(--amber);background:rgba(255,255,255,.04)}
+.container{max-width:680px;margin:12px auto;padding:0 12px}
+.demo-banner{background:#fef3c7;border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:12.5px;color:#78350f}
+.demo-banner button{background:var(--navy);color:#fff;border:none;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(15,23,42,.04);margin-bottom:12px}
+.hidden{display:none!important}
+.progress-track{height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--amber2));width:10%;transition:width .3s}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill-dark{background:var(--navy);color:#fff;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.pill-blue{background:#dbeafe;color:#1e40af;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.pill-green{background:#dcfce7;color:#166534;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.question-text{font-size:15.5px;line-height:1.5;font-weight:700;color:var(--navy);margin-bottom:12px}
+.options{display:flex;flex-direction:column;gap:9px}
+.opt-btn{width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:11px;font-size:14px;color:var(--text);display:flex;align-items:center;gap:10px;cursor:pointer}
+.opt-key{width:27px;height:27px;border-radius:8px;background:#f1f5f9;color:var(--navy);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.opt-btn.correct{background:#dcfce7;border-color:var(--green);color:#14532d;font-weight:700}
+.opt-btn.correct .opt-key{background:var(--green);color:#fff}
+.opt-btn.wrong{background:#fee2e2;border-color:var(--red);color:#7f1d1d}
+.opt-btn.wrong .opt-key{background:var(--red);color:#fff}
+.explain-box{margin-top:12px;background:#f8fafc;border-left:4px solid var(--blue);padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.45;color:#334155}
+.primary-btn{width:100%;margin-top:12px;background:var(--navy);color:#fff;border:none;padding:12px;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer}
+.primary-btn.amber{background:var(--amber);color:var(--navy)}
+.result-box{text-align:center;padding:8px 4px}
+.score-circle{width:92px;height:92px;border-radius:50%;background:#eff6ff;border:5px solid var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 10px}
+.score-circle strong{font-size:24px;color:var(--navy)}
+.score-circle span{font-size:11px;color:var(--muted);font-weight:700}
+.status-tag{display:inline-block;padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:800;margin:8px 0 12px}
+.status-pass{background:#dcfce7;color:#166534}
+.status-fail{background:#fee2e2;color:#991b1b}
+.search-input{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#f8fafc;color:var(--navy);font-weight:800;font-size:12px}
+.tag-old{color:#dc2626;font-weight:700}
+.tag-new{color:#16a34a;font-weight:800}
+.oneliner-item{padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:#f8fafc;font-size:13.5px;line-height:1.45}
+.input-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.input-row label{font-size:13.5px;font-weight:600;color:var(--navy)}
+.input-row input{width:85px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:15px;font-weight:700;text-align:center}
+.calc-summary{margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid var(--border)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:12.5px}
+.calc-box{padding:8px;border-radius:8px;background:#fff;border:1px solid var(--border)}
+.pack-switcher{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pack-opt{border:2px solid var(--border);background:#fff;border-radius:12px;padding:10px;text-align:center;cursor:pointer}
+.pack-opt.active{border-color:var(--blue);background:#eff6ff}
+.pack-opt strong{display:block;font-size:18px;color:var(--navy)}
+.pack-opt span{font-size:11.5px;color:var(--muted)}
+.feature-list{list-style:none;margin:8px 0 12px}
+.feature-list li{padding:5px 0;font-size:13.5px}
+.qr-card{background:#f8fafc;border:1.5px dashed #94a3b8;border-radius:14px;padding:14px;text-align:center;margin:10px 0}
+.qr-card img{width:185px;height:185px;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--border);margin:8px auto;display:block}
+.upi-box{background:#fff;border:1px solid var(--border);border-radius:10px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;font-weight:700}
+.copy-btn{background:var(--navy);color:#fff;border:none;padding:6px 12px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.link-btn{display:block;text-align:center;text-decoration:none;padding:11px;border-radius:10px;font-size:13px;font-weight:700}
+.footer{text-align:center;margin-top:20px;font-size:12px;color:var(--muted);line-height:1.6}
+.footer strong{color:var(--navy)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:100}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header-top">
+<div class="brand">
+<div class="badge-icon">🛡️</div>
+<div><h1 id="appTitle">UP SI Pocket Revision</h1><p id="appSubtitle">BNS 2023 • संविधान • मूल विधि • हिंदी</p></div>
+</div>
+<div class="demo-pill">DEMO</div>
+</div>
+<div class="switcher-wrap">
+<div class="switcher">
+<button class="switch-btn active" id="modeSiBtn" onclick="setMode('si')">🎖️ UP SI Mode</button>
+<button class="switch-btn" id="modeConstBtn" onclick="setMode('constable')">👮 UP Constable</button>
+</div>
+</div>
+</header>
+<nav class="tabs-bar">
+<div class="tabs">
+<button class="tab-btn active" id="tabQuiz" onclick="setTab('quiz')"><span class="ico">⏱️</span><span>Live Quiz</span></button>
+<button class="tab-btn" id="tabNotes" onclick="setTab('notes')"><span class="ico">📖</span><span id="notesTabLabel">BNS vs IPC</span></button>
+<button class="tab-btn" id="tabCalc" onclick="setTab('calc')"><span class="ico">📊</span><span id="calcTabLabel">Cutoff Check</span></button>
+<button class="tab-btn" id="tabPack" onclick="setTab('pack')"><span class="ico">🔓</span><span>Full Pack ₹99</span></button>
+</div>
+</nav>
+<main class="container">
+<div class="demo-banner">
+<span>⚠️ यह <b>Free Demo</b> है। पूरा 500+ MCQ पैक व PDF <b>₹99</b> में उपलब्ध है।</span>
+<button onclick="setTab('pack')">Unlock</button>
+</div>
+<section id="sectionQuiz" class="card">
+<div id="quizBody">
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="quiz-meta">
+<div><span class="pill-dark" id="qCounter">प्रश्न 1 / 10</span> <span class="pill-blue" id="qTopic">BNS 2023</span></div>
+<span class="pill-green" id="qScore">Score: 0</span>
+</div>
+<div class="question-text" id="questionText">लोड हो रहा है...</div>
+<div class="options" id="optionsWrap"></div>
+<div class="explain-box hidden" id="explainBox"></div>
+<button class="primary-btn hidden" id="nextBtn" onclick="nextQuestion()">अगला प्रश्न →</button>
+</div>
+<div id="quizResult" class="result-box hidden"></div>
+</section>
+<section id="sectionNotes" class="card hidden">
+<h2 id="notesTitle" style="font-size:16px;margin-bottom:10px;color:#0f172a">BNS 2023 vs IPC धारा तुलना</h2>
+<input type="text" class="search-input" id="notesSearch" placeholder="धारा या विषय खोजें..." oninput="renderNotes()" />
+<div id="notesContent"></div>
+</section>
+<section id="sectionCalc" class="card hidden"><div id="calcContent"></div></section>
+<section id="sectionPack" class="card hidden">
+<h2 style="font-size:17px;color:#0f172a;margin-bottom:6px">🔥 Full Revision Pack अनलॉक करें</h2>
+<p style="font-size:13px;color:#475569;margin-bottom:12px">एक बार भुगतान करें, मोबाइल पर लाइफटाइम एक्सेस + बोनस PDF पाएं।</p>
+<div class="pack-switcher">
+<div class="pack-opt active" id="pack99" onclick="selectPack(99)"><strong>₹99</strong><span id="pack99Label">UP SI Full Pack</span></div>
+<div class="pack-opt" id="pack149" onclick="selectPack(149)"><strong>₹149</strong><span>SI + Constable Combo</span></div>
+</div>
+<ul class="feature-list" id="packFeatures"></ul>
+<div class="qr-card">
+<div style="font-size:13px;font-weight:800;color:#0f172a">Scan & Pay (Paytm / PhonePe / GPay)</div>
+<div style="font-size:12px;color:#475569;margin-top:2px">Sevaram • <strong id="qrAmountText">₹99</strong></div>
+<img id="upiQrImg" alt="UPI QR Code" src="" />
+<div class="upi-box">
+<span>shivabuddh5631@ptyes</span>
+<button class="copy-btn" onclick="copyText('shivabuddh5631@ptyes','UPI ID कॉपी हो गई!')">Copy UPI</button>
+</div>
+<div class="btn-row">
+<a id="upiPayLink" class="link-btn" style="background:#1d4ed8;color:#fff" href="#">UPI App से Pay करें</a>
+<button class="copy-btn" style="padding:11px;border-radius:10px;font-size:13px" onclick="copyText('6398846458','WhatsApp नंबर कॉपी हो गया!')">Copy WhatsApp</button>
+</div>
+</div>
+<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:12px;font-size:12.5px;color:#166534;line-height:1.5">
+<strong>कैसे मिलेगा Full Access?</strong><br />
+1. ऊपर QR स्कैन करके <strong>₹<span id="stepAmt">99</span></strong> का पेमेंट करें।<br />
+2. स्क्रीनशॉट <strong>WhatsApp: 6398846458</strong> पर भेजें — तुरंत Full Web-App लिंक व PDF मिलेगा।
+</div>
+</section>
+<footer class="footer">
+<div><strong>Developer by Sevaram</strong> • WhatsApp: 6398846458</div>
+<div>UPI: shivabuddh5631@ptyes</div>
+</footer>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script>
+const UPI_ID="shivabuddh5631@ptyes",UPI_NAME="Sevaram";
+const siQuestions=[
+{topic:"BNS 2023",q:"BNS 2023 में 'हत्या (Murder)' के लिए दंड किस धारा में है?",opts:["धारा 101","धारा 103","धारा 302","धारा 109"],ans:1,exp:"पुराने IPC 302 की जगह अब BNS धारा 103 में हत्या का दंड है।"},
+{topic:"BNS 2023",q:"IPC धारा 307 (हत्या का प्रयास) अब BNS की कौन सी धारा है?",opts:["धारा 109","धारा 115","धारा 103","धारा 318"],ans:0,exp:"हत्या का प्रयास अब BNS धारा 109 में है।"},
+{topic:"BNS 2023",q:"चोरी (Theft) का अपराध BNS की किस धारा में आता है?",opts:["धारा 378","धारा 303","धारा 309","धारा 318"],ans:1,exp:"अब BNS धारा 303 में चोरी परिभाषित है।"},
+{topic:"संविधान",q:"कौन सा अनुच्छेद 'अस्पृश्यता का अंत' करता है?",opts:["अनुच्छेद 14","अनुच्छेद 17","अनुच्छेद 19","अनुच्छेद 21"],ans:1,exp:"अनुच्छेद 17 अस्पृश्यता (छुआछूत) को समाप्त करता है।"},
+{topic:"संविधान",q:"मौलिक कर्तव्य किस संशोधन द्वारा जोड़े गए?",opts:["42वां संशोधन (1976)","44वां संशोधन (1978)","73वां संशोधन","86वां संशोधन"],ans:0,exp:"42वें संशोधन से भाग 4A जोड़ा गया।"},
+{topic:"BNS 2023",q:"धोखाधड़ी (पूर्व IPC 420) अब BNS की कौन सी धारा है?",opts:["धारा 316","धारा 318","धारा 320","धारा 152"],ans:1,exp:"IPC 420 की जगह अब BNS धारा 318 है।"},
+{topic:"मूल विधि",q:"भारत की संप्रभुता व एकता को खतरा (पूर्व राजद्रोह) किस धारा में है?",opts:["धारा 124A","धारा 152","धारा 144","धारा 111"],ans:1,exp:"IPC 124A की जगह BNS धारा 152 जोड़ी गई है।"},
+{topic:"हिंदी",q:"'रामचरितमानस' की भाषा क्या है?",opts:["ब्रजभाषा","अवधी","खड़ी बोली","भोजपुरी"],ans:1,exp:"रामचरितमानस अवधी भाषा में रचित है।"},
+{topic:"हिंदी",q:"'यथाशक्ति' में कौन सा समास है?",opts:["तत्पुरुष","अव्ययीभाव","कर्मधारय","द्वंद्व"],ans:1,exp:"प्रथम पद 'यथा' अव्यय होने से अव्ययीभाव समास है।"},
+{topic:"संविधान",q:"राष्ट्रपति अपना त्यागपत्र किसे सौंपते हैं?",opts:["प्रधानमंत्री","मुख्य न्यायाधीश","उपराष्ट्रपति","लोकसभा अध्यक्ष"],ans:2,exp:"अनुच्छेद 56 के तहत राष्ट्रपति उपराष्ट्रपति को त्यागपत्र देते हैं।"}
+];
+const constableQuestions=[
+{topic:"UP GK",q:"उत्तर प्रदेश का राजकीय पक्षी क्या है?",opts:["मोर","सारस (क्रौंच)","तोता","कोयल"],ans:1,exp:"उत्तर प्रदेश का राजकीय पक्षी सारस (क्रौंच) है।"},
+{topic:"UP GK",q:"दुधवा राष्ट्रीय उद्यान किस जिले में स्थित है?",opts:["लखीमपुर खीरी","पीलीभीत","बदायूं","बहराइच"],ans:0,exp:"दुधवा राष्ट्रीय उद्यान लखीमपुर खीरी में है।"},
+{topic:"UP GK",q:"UP पुलिस का मुख्यालय कहां स्थित है?",opts:["आगरा","प्रयागराज","लखनऊ","कानपुर"],ans:2,exp:"मुख्यालय गोमती नगर, लखनऊ में है।"},
+{topic:"हिंदी",q:"'आँख का तारा होना' मुहावरे का अर्थ है:",opts:["बहुत प्यारा होना","धोखा देना","भाग जाना","गुस्सा होना"],ans:0,exp:"इसका अर्थ अत्यधिक प्रिय होना है।"},
+{topic:"हिंदी",q:"'सूर्य' का पर्यायवाची कौन सा नहीं है?",opts:["दिनकर","भास्कर","दिवाकर","शशि"],ans:3,exp:"'शशि' चंद्रमा का पर्यायवाची है।"},
+{topic:"Static GK",q:"राष्ट्रीय गान 'जन-गण-मन' किसने लिखा था?",opts:["बंकिम चंद्र चटर्जी","रवींद्रनाथ टैगोर","महात्मा गांधी","भगत सिंह"],ans:1,exp:"इसकी रचना रवींद्रनाथ टैगोर ने की थी।"},
+{topic:"Static GK",q:"गौतम बुद्ध ने पहला उपदेश कहां दिया था?",opts:["लुंबिनी","बोधगया","सारनाथ","कुशीनगर"],ans:2,exp:"सारनाथ में पहला उपदेश दिया था।"},
+{topic:"UP GK",q:"उत्तर प्रदेश में कुल कितने जिले हैं?",opts:["70","72","75","80"],ans:2,exp:"UP में 75 जिले और 18 मंडल हैं।"},
+{topic:"हिंदी",q:"जो सब कुछ जानता हो, उसे क्या कहते हैं?",opts:["अल्पज्ञ","सर्वज्ञ","बहुज्ञ","अज्ञ"],ans:1,exp:"उसे 'सर्वज्ञ' कहते हैं।"},
+{topic:"Reasoning",q:"श्रृंखला पूरी करें: 2, 6, 12, 20, 30, ?",opts:["38","40","42","44"],ans:2,exp:"अंतर +4,+6,+8,+10,+12 है, इसलिए 30+12=42।"}
+];
+const bnsData=[
+{old:"IPC 302",newS:"BNS 103",desc:"हत्या के लिए दंड (Murder)"},
+{old:"IPC 307",newS:"BNS 109",desc:"हत्या का प्रयास"},
+{old:"IPC 304B",newS:"BNS 80",desc:"दहेज मृत्यु"},
+{old:"IPC 375/376",newS:"BNS 63/64",desc:"बलात्कार परिभाषा व दंड"},
+{old:"IPC 378/379",newS:"BNS 303",desc:"चोरी व उसका दंड"},
+{old:"IPC 390/392",newS:"BNS 309",desc:"लूट व उसका दंड"},
+{old:"IPC 395",newS:"BNS 310",desc:"डकैती"},
+{old:"IPC 420",newS:"BNS 318",desc:"धोखाधड़ी / ठगी"},
+{old:"IPC 124A",newS:"BNS 152",desc:"संप्रभुता व एकता को खतरा"},
+{old:"IPC 499/500",newS:"BNS 356",desc:"मानहानि"}
+];
+const constableNotes=[
+"UP राजकीय पशु: <b>बारहसिंगा</b> | वृक्ष: <b>अशोक</b> | पुष्प: <b>पलाश</b>",
+"प्रथम महिला मुख्यमंत्री: <b>सुचेता कृपलानी</b> | राज्यपाल: <b>सरोजिनी नायडू</b>",
+"लोकसभा सीटें: <b>80</b> | राज्यसभा: <b>31</b> | विधानसभा: <b>403</b>",
+"नवाबों का शहर: <b>लखनऊ</b> | ताला नगरी: <b>अलीगढ़</b> | पीतल नगरी: <b>मुरादाबाद</b>",
+"हिंदी दिवस: <b>14 सितंबर</b> | विश्व हिंदी दिवस: <b>10 जनवरी</b>",
+"वर्णमाला: स्वर <b>11</b> | व्यंजन <b>33</b> | कुल वर्ण <b>52</b>",
+"सबसे बड़ा जिला: <b>लखीमपुर खीरी</b> | सबसे छोटा: <b>हापुड़</b>"
+];
+let currentMode="si",currentTab="quiz",selectedPack=99,qIndex=0,score=0,answered=false;
+function getQuestions(){return currentMode==="si"?siQuestions:constableQuestions}
+function setMode(mode){
+currentMode=mode;
+document.getElementById("modeSiBtn").classList.toggle("active",mode==="si");
+document.getElementById("modeConstBtn").classList.toggle("active",mode==="constable");
+if(mode==="si"){
+document.getElementById("appTitle").innerText="UP SI Pocket Revision";
+document.getElementById("appSubtitle").innerText="BNS 2023 • संविधान • मूल विधि • हिंदी";
+document.getElementById("notesTabLabel").innerText="BNS vs IPC";
+document.getElementById("calcTabLabel").innerText="Cutoff Check";
+document.getElementById("pack99Label").innerText="UP SI Full Pack";
+}else{
+document.getElementById("appTitle").innerText="UP Constable Revision";
+document.getElementById("appSubtitle").innerText="UP GK • हिंदी • Static GK • Reasoning";
+document.getElementById("notesTabLabel").innerText="One-Liners";
+document.getElementById("calcTabLabel").innerText="Score Calc";
+document.getElementById("pack99Label").innerText="Constable Pack";
+}
+restartQuiz();renderNotes();renderCalc();updatePackUI();
+}
+function setTab(tab){
+currentTab=tab;
+["quiz","notes","calc","pack"].forEach(t=>{
+const c=t.charAt(0).toUpperCase()+t.slice(1);
+document.getElementById("tab"+c).classList.toggle("active",t===tab);
+document.getElementById("section"+c).classList.toggle("hidden",t!==tab);
+});
+if(tab==="notes")renderNotes();
+if(tab==="calc")renderCalc();
+if(tab==="pack")updatePackUI();
+}
+function renderQuestion(){
+const qs=getQuestions(),q=qs[qIndex];answered=false;
+document.getElementById("quizBody").classList.remove("hidden");
+document.getElementById("quizResult").classList.add("hidden");
+document.getElementById("progressFill").style.width=((qIndex+1)/qs.length*100)+"%";
+document.getElementById("qCounter").innerText="प्रश्न "+(qIndex+1)+" / "+qs.length;
+document.getElementById("qTopic").innerText=q.topic;
+document.getElementById("qScore").innerText="Score: "+score;
+document.getElementById("questionText").innerText=q.q;
+document.getElementById("explainBox").classList.add("hidden");
+document.getElementById("nextBtn").classList.add("hidden");
+const keys=["A","B","C","D"],wrap=document.getElementById("optionsWrap");wrap.innerHTML="";
+q.opts.forEach((opt,idx)=>{
+const b=document.createElement("button");b.className="opt-btn";
+b.innerHTML='<span class="opt-key">'+keys[idx]+'</span><span>'+opt+'</span>';
+b.onclick=()=>selectOption(idx,b);wrap.appendChild(b);
+});
+}
+function selectOption(idx,btnEl){
+if(answered)return;answered=true;
+const qs=getQuestions(),q=qs[qIndex],all=document.querySelectorAll("#optionsWrap .opt-btn");
+all.forEach(b=>b.disabled=true);
+if(idx===q.ans){score++;btnEl.classList
