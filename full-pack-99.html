@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>UP SI & Constable FULL PACK (Paid)</title>
+<title>UP SI & Constable Complete Revision Pack</title>
 <style>
 :root{--navy:#0f172a;--navy2:#1e293b;--blue:#1d4ed8;--amber:#f59e0b;--green:#16a34a;--red:#dc2626;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--border:#e2e8f0}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
@@ -18,13 +18,17 @@ body{background:var(--bg);color:var(--text);padding-bottom:40px}
 .lock-err{color:var(--red);font-size:12.5px;margin-top:8px;font-weight:600}
 .header{background:linear-gradient(135deg,var(--navy),#1e3a8a);color:#fff;padding:14px;position:sticky;top:0;z-index:50}
 .header-top{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
-.brand h1{font-size:16px;font-weight:800}
+.brand h1{font-size:15.5px;font-weight:800}
 .brand p{font-size:11px;color:#cbd5e1}
 .pro-pill{background:var(--green);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
 .switcher{max-width:680px;margin:10px auto 0;background:rgba(255,255,255,.12);padding:4px;border-radius:999px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .switch-btn{border:none;background:transparent;color:#e2e8f0;padding:8px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
 .switch-btn.active{background:var(--amber);color:var(--navy)}
-.container{max-width:680px;margin:14px auto;padding:0 12px}
+.tabs-bar{background:var(--navy2);border-top:1px solid rgba(255,255,255,.08)}
+.tabs{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab-btn{border:none;background:transparent;color:#cbd5e1;padding:10px 4px;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-bottom:3px solid transparent}
+.tab-btn.active{color:var(--amber);border-bottom-color:var(--amber);background:rgba(255,255,255,.04)}
+.container{max-width:680px;margin:12px auto;padding:0 12px}
 .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
 .progress-track{height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
 .progress-fill{height:100%;background:var(--amber);width:1%;transition:width .3s}
@@ -41,6 +45,13 @@ body{background:var(--bg);color:var(--text);padding-bottom:40px}
 .opt-btn.wrong .opt-key{background:var(--red);color:#fff}
 .explain-box{margin-top:10px;background:#f8fafc;border-left:4px solid var(--blue);padding:10px;border-radius:8px;font-size:13px}
 .primary-btn{width:100%;margin-top:12px;background:var(--navy);color:#fff;border:none;padding:12px;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer}
+.note-item{padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:#f8fafc;font-size:13.5px;line-height:1.5}
+.trick-card{padding:12px;border-radius:12px;background:#fffbeb;border:1.5px solid #fcd34d;margin-bottom:10px}
+.trick-card h3{font-size:14px;color:#92400e;margin-bottom:4px}
+.trick-card p{font-size:13.5px;color:#451a03;line-height:1.5}
+.input-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.input-row label{font-size:13.5px;font-weight:600}
+.input-row input{width:80px;padding:7px;border:1.5px solid var(--border);border-radius:8px;font-size:15px;font-weight:700;text-align:center}
 .footer{text-align:center;margin-top:20px;font-size:12px;color:#64748b}
 </style>
 </head>
@@ -49,8 +60,8 @@ body{background:var(--bg);color:var(--text);padding-bottom:40px}
 <div id="lockScreen" class="lock-screen">
   <div class="lock-card">
     <div style="font-size:34px;margin-bottom:8px">🔐</div>
-    <h2>Full Pack Access</h2>
-    <p>Payment ke baad WhatsApp par mila <b>Access Code</b> daalein</p>
+    <h2>Complete Revision Pack</h2>
+    <p>Payment ke baad mila <b>Access Code</b> daalein</p>
     <input type="text" id="codeInput" placeholder="Enter Code" />
     <button onclick="unlockApp()">Unlock Full Pack</button>
     <div id="lockErr" class="lock-err hidden">Galat code! WhatsApp: 6398846458</div>
@@ -61,10 +72,10 @@ body{background:var(--bg);color:var(--text);padding-bottom:40px}
   <header class="header">
     <div class="header-top">
       <div class="brand">
-        <h1>UP SI & Constable Full Pack</h1>
-        <p id="totalInfo">Full Revision Mode</p>
+        <h1>UP SI & Constable Complete Pack</h1>
+        <p id="totalInfo">Syllabus • Revision • Tricks • MCQs</p>
       </div>
-      <div class="pro-pill">PAID PRO</div>
+      <div class="pro-pill">PRO</div>
     </div>
     <div class="switcher">
       <button class="switch-btn active" id="modeSiBtn" onclick="setMode('si')">🎖️ UP SI</button>
@@ -72,8 +83,17 @@ body{background:var(--bg);color:var(--text);padding-bottom:40px}
     </div>
   </header>
 
+  <nav class="tabs-bar">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabQuiz" onclick="setTab('quiz')"><span>⏱️</span><span>MCQs</span></button>
+      <button class="tab-btn" id="tabNotes" onclick="setTab('notes')"><span>📖</span><span>Short Notes</span></button>
+      <button class="tab-btn" id="tabTricks" onclick="setTab('tricks')"><span>🧠</span><span>Short Tricks</span></button>
+      <button class="tab-btn" id="tabCalc" onclick="setTab('calc')"><span>📊</span><span>Score Calc</span></button>
+    </div>
+  </nav>
+
   <main class="container">
-    <section class="card">
+    <section id="secQuiz" class="card">
       <div id="quizBody">
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
         <div class="quiz-meta">
@@ -87,6 +107,19 @@ body{background:var(--bg);color:var(--text);padding-bottom:40px}
       </div>
       <div id="quizResult" class="hidden" style="text-align:center"></div>
     </section>
+
+    <section id="secNotes" class="card hidden">
+      <h2 id="notesHeading" style="font-size:16px;margin-bottom:10px">Short Revision Notes</h2>
+      <div id="notesList"></div>
+    </section>
+
+    <section id="secTricks" class="card hidden">
+      <h2 style="font-size:16px;margin-bottom:10px">🧠 Yaad Karne ki Short Tricks</h2>
+      <div id="tricksList"></div>
+    </section>
+
+    <section id="secCalc" class="card hidden"><div id="calcBody"></div></section>
+
     <footer class="footer"><strong>Developer by Sevaram</strong> • WhatsApp: 6398846458</footer>
   </main>
 </div>
@@ -96,12 +129,8 @@ body{background:var(--bg);color:var(--text);padding-bottom:40px}
 const ACCESS_CODE = "SEVA99";
 function unlockApp(){
   const val = (document.getElementById("codeInput").value || "").trim().toUpperCase();
-  if(val === ACCESS_CODE){
-    localStorage.setItem("up_pack_unlocked", "yes");
-    showApp();
-  } else {
-    document.getElementById("lockErr").classList.remove("hidden");
-  }
+  if(val === ACCESS_CODE){ localStorage.setItem("up_pack_unlocked", "yes"); showApp(); }
+  else { document.getElementById("lockErr").classList.remove("hidden"); }
 }
 function showApp(){
   document.getElementById("lockScreen").classList.add("hidden");
@@ -110,14 +139,44 @@ function showApp(){
 }
 if(localStorage.getItem("up_pack_unlocked") === "yes"){ showApp(); }
 
+const siNotes = [
+  "<b>BNS 2023 (1 July 2024 se laagu):</b> Kul 358 dharayein. IPC 302 → <b>BNS 103</b> (Hatya), IPC 307 → <b>BNS 109</b> (Hatya prayas), IPC 420 → <b>BNS 318</b> (Dhokha).",
+  "<b>Naye Apradh:</b> Sangathit Apradh → <b>111</b> | Atankvadi Kritya → <b>113</b> | Snatching → <b>304</b> | Mob Lynching → <b>103(2)</b>.",
+  "<b>Mahatvapurna Adhiniyam:</b> RTI → <b>2005</b> | POCSO → <b>2012</b> | IT Act → <b>2000</b> | Paryavaran → <b>1986</b> | Vanyajeev → <b>1972</b> | Dahej → <b>1961</b>.",
+  "<b>Samvidhan:</b> Anuchhed 17 (Chhuachhut ant) | 21 (Jeevan) | 32 (Upchar/Atma) | 40 (Panchayat) | 44 (UCC) | 51A (Kartavya) | 280 (Vitt Aayog).",
+  "<b>Hindi Sahitya:</b> Godan (Premchand), Kamayani (Jayshankar Prasad), Rashmirathi (Dinkar), Saket (Maithilisharan Gupt), Padmavat (Jayasi)."
+];
+const constNotes = [
+  "<b>UP Prateek:</b> Pakshi: <b>Saras</b> | Pashu: <b>Barahsinga</b> | Vriksha: <b>Ashok</b> | Pushpa: <b>Palash</b>.",
+  "<b>UP Mukhya Tathya:</b> 75 Zile, 18 Mandal | Sabse bada: <b>Lakhimpur Kheri</b> | Sabse chhota: <b>Hapur</b> | HQ: <b>Lucknow</b>.",
+  "<b>UP Famous:</b> Tala Nagari: <b>Aligarh</b> | Peetal: <b>Moradabad</b> | Choodi: <b>Firozabad</b> | Itra: <b>Kannauj</b>.",
+  "<b>Hindi Varnmala:</b> Swar <b>11</b> | Vyanjan <b>33</b> | Kul Varn <b>52</b> | Hindi Diwas: <b>14 September</b>.",
+  "<b>Samas Pehchan:</b> Yathashakti (Avyayibhav) | Chauraha (Dvigu) | Rajputra (Tatpurush) | Mata-Pita (Dvandva)."
+];
+const tricksData = [
+  {t:"1. 12 Anusuchiyan (Schedules) Yaad Karne ki Trick",p:"<b>TEARS OF OLD PM</b><br>T=Territory(1), E=Emoluments(2), A=Affirmation(3), R=Rajya Sabha(4), S=Scheduled Areas(5), O=Other Tribal(6), F=Federal List(7), O=Official Lang(8), L=Land Reform(9), D=Defection/Dalbadal(10), P=Panchayat(11), M=Municipality(12)."},
+  {t:"2. Samvidhan Sanshodhan (42 vs 44) Confuse na hon",p:"<b>42 (1976) = Jodna (Add):</b> 4+2=6 (Samajwadi, Panthnirpeksh, Akhandata + Maulik Kartavya jode).<br><b>44 (1978) = Hatana (Remove):</b> 4-4=0 (Sampatti ka adhikar hatakar 300A mein daala)."},
+  {t:"3. UP ke Mukhya Udhyog",p:"<b>A-T</b> (Aligarh-Tala), <b>M-P</b> (Moradabad-Peetal), <b>F-C</b> (Firozabad-Choodi), <b>K-I</b> (Kannauj-Itra)."},
+  {t:"4. Aag ke 3 Naam (Hindi)",p:"<b>Pet</b> mein <b>Jathar</b> (Jatharagni), <b>Jangal</b> mein <b>Dava</b> (Davanal), <b>Samudra</b> mein <b>Bada</b> (Badavanal)."},
+  {t:"5. Antahstha vs Ushma Vyanjan",p:"<b>Ya-Ra-La-Va</b> (bolne mein hawa kam) = Antahstha.<br><b>Sha-Sha-Sa-Ha</b> (bolne mein garmi/garshan) = Ushma."},
+  {t:"6. Aapatkal (Emergency) 4 ka Pahada",p:"<b>352</b> (+4) → Rashtriya | <b>356</b> (+4) → Rashtrapati Shasan | <b>360</b> → Vittiya Aapatkal."}
+];
+
 let currentMode = "si", qIndex = 0, score = 0, answered = false;
 function getQs(){ return currentMode === "si" ? siQuestions : constableQuestions; }
 function setMode(m){
   currentMode = m;
   document.getElementById("modeSiBtn").classList.toggle("active", m === "si");
   document.getElementById("modeConstBtn").classList.toggle("active", m === "constable");
-  document.getElementById("totalInfo").innerText = "Total Questions: " + getQs().length;
-  qIndex = 0; score = 0; renderQuestion();
+  document.getElementById("totalInfo").innerText = (m==="si"?"UP SI":"UP Constable") + " • " + getQs().length + " MCQs + Notes + Tricks";
+  qIndex = 0; score = 0; renderQuestion(); renderNotes(); renderTricks(); renderCalc();
+}
+function setTab(t){
+  ["quiz","notes","tricks","calc"].forEach(k => {
+    const C = k.charAt(0).toUpperCase() + k.slice(1);
+    document.getElementById("tab"+C).classList.toggle("active", k === t);
+    document.getElementById("sec"+C).classList.toggle("hidden", k !== t);
+  });
 }
 function renderQuestion(){
   const qs = getQs(), q = qs[qIndex]; answered = false;
@@ -133,11 +192,9 @@ function renderQuestion(){
   const keys = ["A","B","C","D"], wrap = document.getElementById("optionsWrap");
   wrap.innerHTML = "";
   q.opts.forEach((opt, i) => {
-    const b = document.createElement("button");
-    b.className = "opt-btn";
+    const b = document.createElement("button"); b.className = "opt-btn";
     b.innerHTML = '<span class="opt-key">' + keys[i] + '</span><span>' + opt + '</span>';
-    b.onclick = () => selectOpt(i, b);
-    wrap.appendChild(b);
+    b.onclick = () => selectOpt(i, b); wrap.appendChild(b);
   });
 }
 function selectOpt(i, btn){
@@ -160,6 +217,32 @@ function nextQuestion(){
     document.getElementById("quizBody").classList.add("hidden");
     const r = document.getElementById("quizResult"); r.classList.remove("hidden");
     r.innerHTML = "<h2>" + score + " / " + qs.length + " (" + pct + "%)</h2><p style='margin:10px 0'>Revision Complete!</p><button class='primary-btn' onclick='setMode(currentMode)'>🔁 फिर से खेलें</button>";
+  }
+}
+function renderNotes(){
+  const arr = currentMode === "si" ? siNotes : constNotes;
+  document.getElementById("notesHeading").innerText = (currentMode === "si" ? "UP SI" : "UP Constable") + " Short Revision Notes";
+  document.getElementById("notesList").innerHTML = arr.map(n => '<div class="note-item">' + n + '</div>').join("");
+}
+function renderTricks(){
+  document.getElementById("tricksList").innerHTML = tricksData.map(x => '<div class="trick-card"><h3>' + x.t + '</h3><p>' + x.p + '</p></div>').join("");
+}
+function renderCalc(){
+  const b = document.getElementById("calcBody");
+  if(currentMode === "si"){
+    b.innerHTML = '<h2 style="font-size:16px;margin-bottom:8px">UP SI Cutoff (400 अंक)</h2><div class="input-row"><label>हिंदी</label><input id="s1" type="number" value="65" oninput="calc()"></div><div class="input-row"><label>मूल विधि/GK</label><input id="s2" type="number" value="50" oninput="calc()"></div><div class="input-row"><label>Maths</label><input id="s3" type="number" value="55" oninput="calc()"></div><div class="input-row"><label>Reasoning</label><input id="s4" type="number" value="70" oninput="calc()"></div><div id="cOut" style="margin-top:12px;font-weight:800;font-size:17px"></div>';
+  } else {
+    b.innerHTML = '<h2 style="font-size:16px;margin-bottom:8px">Constable Score (300 अंक)</h2><div class="input-row"><label>सही (+2)</label><input id="cr" type="number" value="105" oninput="calc()"></div><div class="input-row"><label>गलत (-0.5)</label><input id="cw" type="number" value="20" oninput="calc()"></div><div id="cOut" style="margin-top:12px;font-weight:800;font-size:17px"></div>';
+  }
+  calc();
+}
+function calc(){
+  if(currentMode === "si"){
+    const m = [+s1.value||0,+s2.value||0,+s3.value||0,+s4.value||0], t = m.reduce((a,b)=>a+b,0);
+    cOut.innerText = "कुल: " + t + " / 400 " + (m.every(v=>v>=35)&&t>=200?"✅ QUALIFIED":"❌ NOT QUALIFIED");
+  } else {
+    const t = ((+cr.value||0)*2) - ((+cw.value||0)*0.5);
+    cOut.innerText = "स्कोर: " + t.toFixed(1) + " / 300";
   }
 }
 </script>
