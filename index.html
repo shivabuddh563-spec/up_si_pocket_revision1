@@ -256,7 +256,8 @@ document.getElementById("qScore").innerText="Score: "+score;
 document.getElementById("questionText").innerText=q.q;
 document.getElementById("explainBox").classList.add("hidden");
 document.getElementById("nextBtn").classList.add("hidden");
-const keys=["A","B","C","D"],wrap=document.getElementById("optionsWrap");wrap.innerHTML="";
+const keys=["A","B","C","D"],wrap=document.getElementById("optionsWrap");
+wrap.innerHTML="";
 q.opts.forEach((opt,idx)=>{
 const b=document.createElement("button");b.className="opt-btn";
 b.innerHTML='<span class="opt-key">'+keys[idx]+'</span><span>'+opt+'</span>';
@@ -267,4 +268,4 @@ function selectOption(idx,btnEl){
 if(answered)return;answered=true;
 const qs=getQuestions(),q=qs[qIndex],all=document.querySelectorAll("#optionsWrap .opt-btn");
 all.forEach(b=>b.disabled=true);
-if(idx===q.ans){score++;btnEl.classList
+if(idx===q.ans){score++;btnEl.classLis
