@@ -268,4 +268,64 @@ function selectOption(idx,btnEl){
 if(answered)return;answered=true;
 const qs=getQuestions(),q=qs[qIndex],all=document.querySelectorAll("#optionsWrap .opt-btn");
 all.forEach(b=>b.disabled=true);
-if(idx===q.ans){score++;btnEl.classLis
+if(idx===q.ans){score++;btnEl.classList.add("correct")}else{btnEl.classList.add("wrong");all[q.ans].classList.add("correct")}
+document.getElementById("qScore").innerText="Score: "+score;
+const exp=document.getElementById("explainBox");exp.innerHTML="<strong>व्याख्या:</strong> "+q.exp;exp.classList.remove("hidden");
+const nb=document.getElementById("nextBtn");nb.innerText=qIndex+1<qs.length?"अगला प्रश्न →":"परिणाम देखें 🏆";nb.classList.remove("hidden");
+}
+function nextQuestion(){if(qIndex+1<getQuestions().length){qIndex++;renderQuestion()}else{showResult()}}
+function showResult(){
+const qs=getQuestions(),pct=Math.round((score/qs.length)*100),ok=pct>=35;
+document.getElementById("quizBody").classList.add("hidden");
+const r=document.getElementById("quizResult");r.classList.remove("hidden");
+r.innerHTML='<div class="score-circle"><strong>'+score+'/'+qs.length+'</strong><span>'+pct+'% Score</span></div><div class="status-tag '+(ok?'status-pass':'status-fail')+'">'+(ok?'✅ Cutoff Clear (35%+)':'❌ 35% से कम — अभ्यास करें')+'</div><p style="font-size:13.5px;color:#475569;margin-bottom:12px">500+ ऐसे ही प्रश्नों के लिए Full Pack अनलॉक करें।</p><button class="primary-btn amber" onclick="setTab(\'pack\')">🔓 Full Pack अनलॉक करें (₹99)</button><button class="primary-btn" onclick="restartQuiz()">🔁 फिर से Quiz खेलें</button>';
+}
+function restartQuiz(){qIndex=0;score=0;renderQuestion()}
+function renderNotes(){
+const q=(document.getElementById("notesSearch").value||"").toLowerCase(),box=document.getElementById("notesContent");
+if(currentMode==="si"){
+document.getElementById("notesTitle").innerText="BNS 2023 vs IPC धारा तुलना";
+const rows=bnsData.filter(d=>(d.old+" "+d.newS+" "+d.desc).toLowerCase().includes(q));
+box.innerHTML="<table><thead><tr><th>पुरानी IPC</th><th>नई BNS</th><th>विषय</th></tr></thead><tbody>"+rows.map(r=>'<tr><td class="tag-old">'+r.old+'</td><td class="tag-new">'+r.newS+'</td><td>'+r.desc+'</td></tr>').join("")+"</tbody></table>";
+}else{
+document.getElementById("notesTitle").innerText="UP GK & हिंदी One-Liner Notes";
+box.innerHTML=constableNotes.filter(t=>t.toLowerCase().includes(q)).map(t=>'<div class="oneliner-item">'+t+'</div>').join("");
+}
+}
+function renderCalc(){
+const box=document.getElementById("calcContent");
+if(currentMode==="si"){
+box.innerHTML='<h2 style="font-size:16px;color:#0f172a;margin-bottom:6px">UP SI Cutoff Checker (400 अंक)</h2><p style="font-size:12.5px;color:#64748b;margin-bottom:10px">हर विषय ≥ 35, कुल ≥ 200/400</p><div class="input-row"><label>सामान्य हिंदी (100)</label><input type="number" id="si1" value="60" oninput="calcSI()"></div><div class="input-row"><label>मूल विधि / संविधान / GK</label><input type="number" id="si2" value="48" oninput="calcSI()"></div><div class="input-row"><label>Maths (100)</label><input type="number" id="si3" value="52" oninput="calcSI()"></div><div class="input-row"><label>Reasoning (100)</label><input type="number" id="si4" value="65" oninput="calcSI()"></div><div id="siCalcOut" class="calc-summary"></div>';
+calcSI();
+}else{
+box.innerHTML='<h2 style="font-size:16px;color:#0f172a;margin-bottom:6px">UP Constable Score Calc (300 अंक)</h2><p style="font-size:12.5px;color:#64748b;margin-bottom:10px">सही: +2 | गलत: -0.5</p><div class="input-row"><label>सही प्रश्न (Right)</label><input type="number" id="cRight" value="105" oninput="calcConst()"></div><div class="input-row"><label>गलत प्रश्न (Wrong)</label><input type="number" id="cWrong" value="20" oninput="calcConst()"></div><div id="constCalcOut" class="calc-summary"></div>';
+calcConst();
+}
+}
+function calcSI(){
+const m=[+document.getElementById("si1").value||0,+document.getElementById("si2").value||0,+document.getElementById("si3").value||0,+document.getElementById("si4").value||0],t=m.reduce((a,b)=>a+b,0),ok=m.every(v=>v>=35)&&t>=200,n=["हिंदी","मूल विधि/GK","Maths","Reasoning"];
+document.getElementById("siCalcOut").innerHTML='<div style="font-size:18px;font-weight:800">कुल: '+t+' / 400</div><div class="status-tag '+(ok?'status-pass':'status-fail')+'">'+(ok?'✅ QUALIFIED':'❌ NOT QUALIFIED')+'</div><div class="calc-grid">'+m.map((v,i)=>'<div class="calc-box"><b>'+n[i]+':</b> '+v+'/100 '+(v>=35?'✅':'❌')+'</div>').join("")+'</div>';
+}
+function calcConst(){
+const r=+document.getElementById("cRight").value||0,w=+document.getElementById("cWrong").value||0,t=(r*2)-(w*0.5);
+document.getElementById("constCalcOut").innerHTML='<div style="font-size:18px;font-weight:800">स्कोर: '+t.toFixed(1)+' / 300</div><div style="font-size:12.5px;color:#475569;margin-top:6px">सही: +'+(r*2)+' | निगेटिव: -'+(w*0.5).toFixed(1)+'</div>';
+}
+function selectPack(amt){selectedPack=amt;document.getElementById("pack99").classList.toggle("active",amt===99);document.getElementById("pack149").classList.toggle("active",amt===149);updatePackUI()}
+function updatePackUI(){
+const amt=selectedPack;document.getElementById("qrAmountText").innerText="₹"+amt;document.getElementById("stepAmt").innerText=amt;
+const l=document.getElementById("packFeatures");
+l.innerHTML=amt===149?'<li>✅ UP SI + UP Constable दोनों का एक्सेस</li><li>✅ 1000+ MCQs व Quick-Revision PDF</li><li>✅ Lifetime मोबाइल एक्सेस</li>':'<li>✅ '+(currentMode==='si'?'UP SI':'UP Constable')+' के 500+ MCQs</li><li>✅ '+(currentMode==='si'?'BNS vs IPC चार्ट + संविधान':'UP GK + हिंदी वन-लाइनर्स')+'</li><li>✅ Bonus PDF व Lifetime एक्सेस</li>';
+const u="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent(UPI_NAME)+"&am="+amt+"&cu=INR&tn=UP%20Police%20Pack";
+document.getElementById("upiPayLink").href=u;
+document.getElementById("upiQrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(u);
+}
+function copyText(txt,msg){
+if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>showToast(msg)).catch(()=>fbCopy(txt,msg))}else{fbCopy(txt,msg)}
+}
+function fbCopy(txt,msg){const e=document.createElement("textarea");e.value=txt;document.body.appendChild(e);e.select();document.execCommand("copy");document.body.removeChild(e);showToast(msg)}
+function showToast(m){const t=document.getElementById("toast");t.innerText=m;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2200)}
+setMode("si");
+</script>
+</body>
+</html>
+
