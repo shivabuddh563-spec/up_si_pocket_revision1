@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UP SI & Constable FULL PACK (Paid)</title>
+<style>
+:root{--navy:#0f172a;--navy2:#1e293b;--blue:#1d4ed8;--amber:#f59e0b;--green:#16a34a;--red:#dc2626;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--text);padding-bottom:40px}
+.hidden{display:none!important}
+.lock-screen{position:fixed;inset:0;background:linear-gradient(135deg,var(--navy),#1e3a8a);display:flex;align-items:center;justify-content:center;padding:20px;z-index:999}
+.lock-card{background:#fff;width:100%;max-width:360px;border-radius:18px;padding:24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.lock-card h2{font-size:19px;color:var(--navy);margin-bottom:6px}
+.lock-card p{font-size:13px;color:#475569;margin-bottom:16px}
+.lock-card input{width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-size:16px;font-weight:700;text-align:center;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.lock-card button{width:100%;background:var(--navy);color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer}
+.lock-err{color:var(--red);font-size:12.5px;margin-top:8px;font-weight:600}
+.header{background:linear-gradient(135deg,var(--navy),#1e3a8a);color:#fff;padding:14px;position:sticky;top:0;z-index:50}
+.header-top{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.brand h1{font-size:16px;font-weight:800}
+.brand p{font-size:11px;color:#cbd5e1}
+.pro-pill{background:var(--green);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+.switcher{max-width:680px;margin:10px auto 0;background:rgba(255,255,255,.12);padding:4px;border-radius:999px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.switch-btn{border:none;background:transparent;color:#e2e8f0;padding:8px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+.switch-btn.active{background:var(--amber);color:var(--navy)}
+.container{max-width:680px;margin:14px auto;padding:0 12px}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+.progress-track{height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
+.progress-fill{height:100%;background:var(--amber);width:1%;transition:width .3s}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.pill-dark{background:var(--navy);color:#fff;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.pill-blue{background:#dbeafe;color:#1e40af;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.pill-green{background:#dcfce7;color:#166534;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.question-text{font-size:15.5px;line-height:1.5;font-weight:700;margin-bottom:12px}
+.opt-btn{width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:11px;font-size:14px;display:flex;align-items:center;gap:10px;margin-bottom:8px;cursor:pointer}
+.opt-key{width:26px;height:26px;border-radius:8px;background:#f1f5f9;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.opt-btn.correct{background:#dcfce7;border-color:var(--green);color:#14532d;font-weight:700}
+.opt-btn.correct .opt-key{background:var(--green);color:#fff}
+.opt-btn.wrong{background:#fee2e2;border-color:var(--red);color:#7f1d1d}
+.opt-btn.wrong .opt-key{background:var(--red);color:#fff}
+.explain-box{margin-top:10px;background:#f8fafc;border-left:4px solid var(--blue);padding:10px;border-radius:8px;font-size:13px}
+.primary-btn{width:100%;margin-top:12px;background:var(--navy);color:#fff;border:none;padding:12px;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer}
+.footer{text-align:center;margin-top:20px;font-size:12px;color:#64748b}
+</style>
+</head>
+<body>
+
+<div id="lockScreen" class="lock-screen">
+  <div class="lock-card">
+    <div style="font-size:34px;margin-bottom:8px">🔐</div>
+    <h2>Full Pack Access</h2>
+    <p>Payment ke baad WhatsApp par mila <b>Access Code</b> daalein</p>
+    <input type="text" id="codeInput" placeholder="Enter Code" />
+    <button onclick="unlockApp()">Unlock Full Pack</button>
+    <div id="lockErr" class="lock-err hidden">Galat code! WhatsApp: 6398846458</div>
+  </div>
+</div>
+
+<div id="appWrap" class="hidden">
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>UP SI & Constable Full Pack</h1>
+        <p id="totalInfo">Full Revision Mode</p>
+      </div>
+      <div class="pro-pill">PAID PRO</div>
+    </div>
+    <div class="switcher">
+      <button class="switch-btn active" id="modeSiBtn" onclick="setMode('si')">🎖️ UP SI</button>
+      <button class="switch-btn" id="modeConstBtn" onclick="setMode('constable')">👮 Constable</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div id="quizBody">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="quiz-meta">
+          <div><span class="pill-dark" id="qCounter">1 / 1</span> <span class="pill-blue" id="qTopic">Topic</span></div>
+          <span class="pill-green" id="qScore">Score: 0</span>
+        </div>
+        <div class="question-text" id="questionText">लोड हो रहा है...</div>
+        <div id="optionsWrap"></div>
+        <div class="explain-box hidden" id="explainBox"></div>
+        <button class="primary-btn hidden" id="nextBtn" onclick="nextQuestion()">अगला प्रश्न →</button>
+      </div>
+      <div id="quizResult" class="hidden" style="text-align:center"></div>
+    </section>
+    <footer class="footer"><strong>Developer by Sevaram</strong> • WhatsApp: 6398846458</footer>
+  </main>
+</div>
+
+<script src="questions.js"></script>
+<script>
+const ACCESS_CODE = "SEVA99";
+function unlockApp(){
+  const val = (document.getElementById("codeInput").value || "").trim().toUpperCase();
+  if(val === ACCESS_CODE){
+    localStorage.setItem("up_pack_unlocked", "yes");
+    showApp();
+  } else {
+    document.getElementById("lockErr").classList.remove("hidden");
+  }
+}
+function showApp(){
+  document.getElementById("lockScreen").classList.add("hidden");
+  document.getElementById("appWrap").classList.remove("hidden");
+  setMode("si");
+}
+if(localStorage.getItem("up_pack_unlocked") === "yes"){ showApp(); }
+
+let currentMode = "si", qIndex = 0, score = 0, answered = false;
+function getQs(){ return currentMode === "si" ? siQuestions : constableQuestions; }
+function setMode(m){
+  currentMode = m;
+  document.getElementById("modeSiBtn").classList.toggle("active", m === "si");
+  document.getElementById("modeConstBtn").classList.toggle("active", m === "constable");
+  document.getElementById("totalInfo").innerText = "Total Questions: " + getQs().length;
+  qIndex = 0; score = 0; renderQuestion();
+}
+function renderQuestion(){
+  const qs = getQs(), q = qs[qIndex]; answered = false;
+  document.getElementById("quizBody").classList.remove("hidden");
+  document.getElementById("quizResult").classList.add("hidden");
+  document.getElementById("progressFill").style.width = ((qIndex + 1) / qs.length * 100) + "%";
+  document.getElementById("qCounter").innerText = (qIndex + 1) + " / " + qs.length;
+  document.getElementById("qTopic").innerText = q.topic;
+  document.getElementById("qScore").innerText = "Score: " + score;
+  document.getElementById("questionText").innerText = q.q;
+  document.getElementById("explainBox").classList.add("hidden");
+  document.getElementById("nextBtn").classList.add("hidden");
+  const keys = ["A","B","C","D"], wrap = document.getElementById("optionsWrap");
+  wrap.innerHTML = "";
+  q.opts.forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt-btn";
+    b.innerHTML = '<span class="opt-key">' + keys[i] + '</span><span>' + opt + '</span>';
+    b.onclick = () => selectOpt(i, b);
+    wrap.appendChild(b);
+  });
+}
+function selectOpt(i, btn){
+  if(answered) return; answered = true;
+  const qs = getQs(), q = qs[qIndex], all = document.querySelectorAll("#optionsWrap .opt-btn");
+  all.forEach(b => b.disabled = true);
+  if(i === q.ans){ score++; btn.classList.add("correct"); }
+  else { btn.classList.add("wrong"); all[q.ans].classList.add("correct"); }
+  document.getElementById("qScore").innerText = "Score: " + score;
+  const e = document.getElementById("explainBox");
+  e.innerHTML = "<strong>व्याख्या:</strong> " + q.exp; e.classList.remove("hidden");
+  const nb = document.getElementById("nextBtn");
+  nb.innerText = qIndex + 1 < qs.length ? "अगला प्रश्न →" : "परिणाम देखें 🏆";
+  nb.classList.remove("hidden");
+}
+function nextQuestion(){
+  if(qIndex + 1 < getQs().length){ qIndex++; renderQuestion(); }
+  else {
+    const qs = getQs(), pct = Math.round(score / qs.length * 100);
+    document.getElementById("quizBody").classList.add("hidden");
+    const r = document.getElementById("quizResult"); r.classList.remove("hidden");
+    r.innerHTML = "<h2>" + score + " / " + qs.length + " (" + pct + "%)</h2><p style='margin:10px 0'>Revision Complete!</p><button class='primary-btn' onclick='setMode(currentMode)'>🔁 फिर से खेलें</button>";
+  }
+}
+</script>
+</body>
+</html>
